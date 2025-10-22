@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>{{ 'Edit' if form.name.data else 'New' }} Party</h3>
+<form method="post">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="form-label">Name</label>
+      <input class="form-control" name="name" value="{{ form.name.data or '' }}" required />
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Phone</label>
+      <input class="form-control" name="phone" value="{{ form.phone.data or '' }}" />
+    </div>
+    <div class="col-md-6">
+      <label class="form-label">Email</label>
+      <input class="form-control" name="email" value="{{ form.email.data or '' }}" />
+    </div>
+    <div class="col-12">
+      <label class="form-label">Address</label>
+      <textarea class="form-control" name="address">{{ form.address.data or '' }}</textarea>
+    </div>
+    <div class="col-md-3 form-check">
+      <input type="checkbox" class="form-check-input" name="is_customer" {% if form.is_customer.data %}checked{% endif %} />
+      <label class="form-check-label">Customer</label>
+    </div>
+    <div class="col-md-3 form-check">
+      <input type="checkbox" class="form-check-input" name="is_supplier" {% if form.is_supplier.data %}checked{% endif %} />
+      <label class="form-check-label">Supplier</label>
+    </div>
+  </div>
+  <div class="mt-3">
+    <a href="/parties" class="btn btn-secondary">Cancel</a>
+    <button class="btn btn-primary">Save</button>
+  </div>
+</form>
+{% endblock %}

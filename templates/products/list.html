@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3>Products</h3>
+  <a href="/products/new" class="btn btn-success">Add Product</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>SKU</th>
+      <th>Unit</th>
+      <th>Purchase</th>
+      <th>Sale</th>
+      <th>Stock</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in products %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.sku }}</td>
+      <td>{{ p.unit }}</td>
+      <td>{{ '%.2f'|format(p.purchase_price) }}</td>
+      <td>{{ '%.2f'|format(p.sale_price) }}</td>
+      <td>{{ '%.2f'|format(p.stock) }}</td>
+      <td>
+        <a class="btn btn-sm btn-primary" href="/products/{{p.id}}/edit">Edit</a>
+        <form action="/products/{{p.id}}/delete" method="post" style="display:inline-block" onsubmit="return confirm('Delete product?');">
+          <button class="btn btn-sm btn-danger">Delete</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
